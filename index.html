@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftCommerce | Handmade Artisan Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hands"></i>
+                <span>Craft<span class="logo-highlight">Commerce</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#products"><i class="fas fa-store"></i> Shop</a>
+                <a href="#"><i class="fas fa-users"></i> Artisans</a>
+                <a href="#"><i class="fas fa-newspaper"></i> Journal</a>
+            </div>
+            
+            <div class="nav-icons">
+                <a href="#" class="nav-icon" onclick="toggleSearch()"><i class="fas fa-search"></i></a>
+                <a href="#" class="nav-icon" onclick="toggleUserMenu()"><i class="fas fa-user"></i></a>
+                <a href="#" class="nav-icon cart-icon" onclick="showCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <div class="search-bar" id="searchBar" style="display: none;">
+            <input type="text" placeholder="Search for crafts, artisans, materials..." id="searchInput">
+            <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+    <div class="user-menu" id="userMenu" style="display: none;">
+        <a href="#"><i class="fas fa-user-circle"></i> My Profile</a>
+        <a href="#"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="#"><i class="fas fa-box"></i> Orders</a>
+        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Shopping Cart</h3>
+            <button class="close-cart" onclick="hideCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-summary">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+            <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="hideCart()"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Handcrafted with <span class="heart">❤️</span> Passion</h1>
+            <p>Discover unique handmade pieces from independent artisans worldwide</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-hero">Shop Collection</a>
+                <a href="#featured" class="btn-hero secondary">View Featured</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-grid" id="categories">
+        </div>
+    </section>
+
+    <section class="featured" id="products">
+        <div class="section-header">
+            <h2>Featured Crafts</h2>
+            <div class="product-filters">
+                <select id="categoryFilter" onchange="filterByCategory()">
+                    <option value="all">All Categories</option>
+                </select>
+                <select id="priceFilter" onchange="filterByPrice()">
+                    <option value="all">All Prices</option>
+                    <option value="0-50">Under $50</option>
+                    <option value="50-100">$50 - $100</option>
+                    <option value="100-200">$100 - $200</option>
+                    <option value="200+">Over $200</option>
+                </select>
+                <select id="sortFilter" onchange="sortProducts()">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="newest">Newest First</option>
+                </select>
+            </div>
+        </div>
+        <div class="products-grid" id="productsGrid">
+        </div>
+        <div class="load-more">
+            <button onclick="loadMoreProducts()" id="loadMoreBtn">Load More Products</button>
+        </div>
+    </section>
+
+    <section class="featured-artisans">
+        <h2>Meet Our Artisans</h2>
+        <div class="artisans-grid" id="artisansGrid">
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2><i class="fas fa-envelope"></i> Join Our Community</h2>
+            <p>Get 15% off your first order + exclusive craft stories delivered weekly</p>
+            <form onsubmit="subscribeNewsletter(event)">
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Your email address" required id="newsletterEmail">
+                    <button type="submit" class="btn-subscribe">Subscribe</button>
+                </div>
+                <div class="newsletter-checkbox">
+                    <input type="checkbox" id="newsletterConsent" required>
+                    <label for="newsletterConsent">I agree to receive emails about new products and offers</label>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="quick-view-modal" id="quickViewModal">
+        <div class="quick-view-content">
+            <button class="close-quickview" onclick="closeQuickView()">&times;</button>
+            <div class="quick-view-body" id="quickViewBody">
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3><i class="fas fa-hands"></i> CraftCommerce</h3>
+                <p>Connecting artisans with conscious buyers since 2023</p>
+                <div class="social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#products">All Products</a>
+                <a href="#" onclick="showCategory('new')">New Arrivals</a>
+                <a href="#" onclick="showCategory('bestseller')">Best Sellers</a>
+                <a href="#" onclick="showCategory('sale')">On Sale</a>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#" onclick="showFAQ()">FAQ</a>
+                <a href="#" onclick="showContact()">Contact Us</a>
+                <a href="#" onclick="showShipping()">Shipping Info</a>
+                <a href="#" onclick="showReturns()">Returns & Exchanges</a>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Artisan Street, Creative City</p>
+                <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> hello@craftcommerce.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 CraftCommerce. All handmade, all heart.</p>
+            <div class="footer-links">
+                <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                <a href="#" onclick="showTerms()">Terms of Service</a>
+                <a href="#" onclick="showCookies()">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
